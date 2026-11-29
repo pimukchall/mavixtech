@@ -25,6 +25,7 @@ export default function IntroOverlay() {
     if (!visible || !video) return;
 
     // Try with sound first; browsers may block unmuted autoplay, so fall back to muted
+    video.currentTime = 0.1;
     video.muted = false;
     video.play().catch(() => {
       video.muted = true;
@@ -46,7 +47,7 @@ export default function IntroOverlay() {
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black">
       <video
         ref={videoRef}
-        src="/overay.mp4"
+        src="/overay.mp4#t=0.1"
         playsInline
         onEnded={close}
         className="w-full h-full object-contain"
