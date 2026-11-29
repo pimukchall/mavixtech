@@ -6,6 +6,7 @@ import Link from "next/link";
 import NetworkBg from "@/components/NetworkBg";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ServiceIcon } from "@/components/services/ServiceIcon";
 
 // ─── Reveal wrapper ─────────────────────────────────────────
 export function Reveal({
@@ -181,7 +182,7 @@ export function FeatureCardGrid({ items }: { items: FeatureCard[] }) {
           delay={(i % 2) * 0.1}
           className="rounded-2xl border border-border bg-card p-6 hover:border-primary/30 hover:shadow-md transition-all"
         >
-          <div className="text-2xl mb-3">{item.icon}</div>
+          <ServiceIcon icon={item.icon} className="mb-3" />
           <h4 className="font-bold mb-1.5">{item.title}</h4>
           <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
           {item.details && (
@@ -262,7 +263,7 @@ export function ProductShowcase({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
         {features.map((f) => (
           <div key={f.title} className="rounded-lg bg-card border border-border text-center px-3 py-4">
-            <div className="text-xl mb-1.5">{f.icon}</div>
+            <ServiceIcon icon={f.icon} size="sm" className="mb-2" />
             <h5 className="text-xs font-bold">{f.title}</h5>
             <p className="text-[11px] text-muted-foreground mt-0.5">{f.description}</p>
           </div>
@@ -289,7 +290,7 @@ export function UseCaseGrid({ items }: { items: UseCase[] }) {
           delay={i * 0.1}
           className="rounded-2xl border border-border bg-card p-6 text-center"
         >
-          <div className="text-3xl mb-2">{item.icon}</div>
+          <ServiceIcon icon={item.icon} size="lg" className="mb-3" />
           <h4 className="font-bold mb-1">{item.title}</h4>
           <p className="text-sm text-muted-foreground mb-3">{item.subtitle}</p>
           <ul className="text-left space-y-1.5">
@@ -322,7 +323,7 @@ export function WhyGrid({ items }: { items: WhyItem[] }) {
           delay={i * 0.1}
           className="rounded-2xl border border-border bg-card p-6 text-center"
         >
-          <div className="text-3xl mb-2">{item.icon}</div>
+          <ServiceIcon icon={item.icon} size="lg" className="mb-3" />
           <h4 className="font-bold mb-1.5">{item.title}</h4>
           <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
         </Reveal>

@@ -11,6 +11,7 @@ import {
   ServiceCTA,
   Reveal,
 } from "@/components/services/ServiceDetailKit";
+import { ServiceIcon } from "@/components/services/ServiceIcon";
 
 const hardware = [
   { icon: "🖥️", title: "Touch Terminals", description: "15\" capacitive touchscreen, fanless design, water-resistant" },
@@ -155,7 +156,7 @@ export default function PosHospitalityPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {hardware.map((h) => (
               <div key={h.title} className="rounded-xl border border-border bg-secondary/30 text-center p-5">
-                <div className="text-2xl mb-2">{h.icon}</div>
+                <ServiceIcon icon={h.icon} size="sm" className="mb-2" />
                 <h4 className="font-bold text-xs mb-1">{h.title}</h4>
                 <p className="text-[11px] text-muted-foreground">{h.description}</p>
               </div>

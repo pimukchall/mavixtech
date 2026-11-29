@@ -1,6 +1,6 @@
 import NetworkBg from "@/components/NetworkBg";
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Phone, Mail, Clock, Globe, FileText, Download, ExternalLink } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Globe, FileText, Download, ExternalLink, MonitorPlay } from "lucide-react";
 
 const LINE_URL = "https://line.me/R/ti/p/@366pklzy";
 const FACEBOOK_URL = "https://www.facebook.com";
@@ -108,32 +108,54 @@ export default function ContactPage() {
           <Card className="border-border bg-card">
             <CardContent className="p-6">
               <h3 className="font-semibold text-lg mb-4">Company Profile</h3>
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <FileText className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium text-sm">MAVIXTECH Company Profile</p>
-                  <p className="text-xs text-muted-foreground">PDF Document</p>
-                </div>
-                <div className="flex items-center gap-2">
+              <div className="space-y-3">
+                {/* Slides */}
+                <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <MonitorPlay className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm">MAVIXTECH Company Profile</p>
+                    <p className="text-xs text-muted-foreground">Interactive Slides</p>
+                  </div>
                   <a
-                    href="/MAVIXTECH_Company_Profile_2026.pdf"
+                    href="/profile"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-primary/10 hover:bg-primary/20 flex items-center justify-center transition-colors"
-                    title="Open"
-                  >
-                    <ExternalLink className="w-4 h-4 text-primary" />
-                  </a>
-                  <a
-                    href="/MAVIXTECH_Company_Profile_2026.pdf"
-                    download
                     className="w-9 h-9 rounded-lg bg-primary hover:bg-primary/90 flex items-center justify-center transition-colors"
-                    title="Download"
+                    title="Open slides"
                   >
-                    <Download className="w-4 h-4 text-white" />
+                    <ExternalLink className="w-4 h-4 text-white" />
                   </a>
+                </div>
+                {/* PDF */}
+                <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <FileText className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm">MAVIXTECH Company Profile</p>
+                    <p className="text-xs text-muted-foreground">PDF Document</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href="/MAVIXTECH_Company_Profile_2026.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 rounded-lg bg-primary/10 hover:bg-primary/20 flex items-center justify-center transition-colors"
+                      title="Open PDF"
+                    >
+                      <ExternalLink className="w-4 h-4 text-primary" />
+                    </a>
+                    <a
+                      href="/MAVIXTECH_Company_Profile_2026.pdf"
+                      download
+                      className="w-9 h-9 rounded-lg bg-primary hover:bg-primary/90 flex items-center justify-center transition-colors"
+                      title="Download PDF"
+                    >
+                      <Download className="w-4 h-4 text-white" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </CardContent>
