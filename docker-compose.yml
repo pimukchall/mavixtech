@@ -1,0 +1,36 @@
+name: mavixtech
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mavixtech_mysql
+    restart: "no"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mavixtech
+      TZ: Asia/Bangkok
+    command: --default-time-zone=+07:00
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: mavixtech_phpmyadmin
+    restart: "no"
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      UPLOAD_LIMIT: 300M
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql_data:
