@@ -4,6 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --font-plus-jakarta-sans: "Plus Jakarta Sans";
+  --font-kanit: "Kanit";
+  --font-geist-mono: "Geist Mono";
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
